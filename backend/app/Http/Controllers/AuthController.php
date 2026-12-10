@@ -15,7 +15,7 @@ class AuthController extends Controller
             'name'=>'required|string|max:100',
            'email'=>'required|string|email|unique:users,email',
             'telefono'=>'nullable|string|max:20',
-            'password'=>'requires|string|min:6|confirmes'
+            'password'=>'required|string|min:6|confirmed'
         ]);
         $user = User::create([
             'name'=>$datos['name'],
@@ -24,7 +24,7 @@ class AuthController extends Controller
             'password'=>$datos['password'],
             'rol'=>'paciente'
         ]);
-        $token = $user->createToken('auth_token')->plaintexttoken;
+        $token = $user->createToken('auth_token')->plainTextToken;
         return response()->json(['user'=> $user, 'token'=>$token],201);
 
     }
@@ -40,6 +40,7 @@ class AuthController extends Controller
             ]);
         }
         $token = $user->createToken('auth_token')->plainTextToken;
+        
         return response()->json(['user'=> $user, 'token'=>$token]);
     }
     public function me(Request $request){

@@ -14,4 +14,10 @@ class disponibilidad extends Model
         'duracion_bloque_min',
         'activo'
     ];
+    
+    protected $casts = [
+        'dia_semana'          => 'integer',
+        'duracion_bloque_min' => 'integer',
+        'activo'              => 'boolean',
+    ];
 }
