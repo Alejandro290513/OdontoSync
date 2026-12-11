@@ -2,6 +2,7 @@ import { Route, Routes, Navigate } from "react-router-dom";
 import { useAuth } from "./context/useAuth.js";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
+import AdminPanel from "./pages/AdminPanel";
 import "./App.css";
 
 function RutaProtegida({ children, soloDoctor = false }) {
@@ -42,7 +43,7 @@ function App() {
         path="/admin"
         element={
           <RutaProtegida soloDoctor>
-            <PanelTemporal titulo="Panel del Odontólogo" />
+            <AdminPanel />
           </RutaProtegida>
         }
       />

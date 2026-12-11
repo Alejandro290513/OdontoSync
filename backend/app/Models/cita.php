@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class cita extends Model
 {
+    protected $table = 'cita';
     protected $fillable = [
         'paciente_id',
         'fecha',
@@ -17,7 +18,8 @@ class cita extends Model
     {
         return $this->belongsTo(User::class, 'paciente_id');
     }
-    public function informe (){
-        return $this->hasOne(informe::class,'cita_id');
+    public function informe()
+    {
+        return $this->hasOne(informeClinico::class, 'cita_id');
     }
 }
